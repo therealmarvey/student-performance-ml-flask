@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Powered Grade Estimator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html,body{height:100%;}
+    body{background: radial-gradient(circle at 10% 10%, #0f172a 0%, #060606 35%, #000000 100%); color:#e6eef8; font-family: 'Segoe UI', sans-serif;}
+    .glass{backdrop-filter: blur(8px); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 8px 32px rgba(72,61,139,0.15); border-radius: 14px; padding:28px;}
+    .accent{color:#7dd3fc;}
+    .btn-accent{background: linear-gradient(90deg,#7c3aed,#06b6d4); border:none; color:white;}
+    .form-control{background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); color:#e6eef8;}
+    .result-box{background: rgba(0,0,0,0.25); padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04);}
+    footer{color:#8b98a9; font-size:0.85rem;}
+  </style>
+</head>
+<body>
+  <div class="container d-flex align-items-center justify-content-center" style="min-height:100vh;">
+    <div class="col-md-6 glass">
+      <div class="text-center mb-3">
+        <h3 class="accent">AI-Powered Grade Estimator</h3>
+        <p class="mb-0">Predict numeric final score for secondary school students</p>
+      </div>
+      <form method="POST" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Attendance (%)</label>
+          <input name="attendance" class="form-control" type="number" step="0.1" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Assignment Score</label>
+          <input name="assignment" class="form-control" type="number" step="0.1" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Test Score</label>
+          <input name="test_score" class="form-control" type="number" step="0.1" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Previous Exam Score</label>
+          <input name="previous" class="form-control" type="number" step="0.1" required />
+        </div>
+        <div class="col-12 text-center mt-2">
+          <button class="btn btn-accent px-4 py-2" type="submit">Predict Score</button>
+        </div>
+      </form>
+      <div class="mt-3">
+        {% if prediction %}
+          <div class="result-box">
+            <strong>Predicted Score:</strong> <span style="color:#9be7ff; font-size:1.25rem;">{{ prediction }} / 100</span>
+          </div>
+        {% elif error %}
+          <div class="result-box text-warning">
+            {{ error }}
+          </div>
+        {% else %}
+          <div class="result-box text-muted">Enter student data and click Predict</div>
+        {% endif %}
+      </div>
+      <hr style="border-color: rgba(255,255,255,0.04)"/>
+      <div class="d-flex justify-content-between">
+        <small class="text-muted">Demo model trained on synthetic data</small>
+        <small class="text-muted">Marvey</small>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
